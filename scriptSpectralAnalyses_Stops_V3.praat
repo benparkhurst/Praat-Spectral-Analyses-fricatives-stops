@@ -39,6 +39,8 @@ comment: "What is the name of your results file?"
 	comment: "Dynamic amplitude - high"
 		real: "Min frequency amplitude high (Hz)", "3000"
 		real: "Max frequency amplitude high (Hz)", "7000"
+    comment: "Enter which stops you want to analyze (separated by | characters)"
+        sentence: "Stops", "p|t|k"
 clicked = endPause: "OK", 1
 
 clearinfo
@@ -47,7 +49,7 @@ if parent_directory$ = ""
 	parent_directory$ = chooseDirectory$("Select your directory of sound files and TextGrids")
 endif
 
-createDirectory: "spectra"
+createDirectory: "'parent_directory$'/spectra"
 
 Create Strings as file list: "list", "'parent_directory$'/*.wav"
 nbFiles = Get number of strings
@@ -57,6 +59,7 @@ appendFileLine: "'results$'.xls", "fileName", tab$, "phoneme", tab$, "Start", ta
 ... "skewBurst", tab$, "kurtBurst", tab$, "levelMBurstPa^2.s", tab$, "levelMBurstdB", tab$, "levelHBurstPa^2.s", tab$, "levelHBurstdB", tab$, "levelDBurstdB", tab$,
 ... "peakAmpdBBurst", tab$, "peakFreqHzBurst", tab$, "ampLBurst", tab$, "ampMBurst", tab$, "dynamicAmpBurst", tab$, "tiltBurst"
 
+stops$ = "^('stops$')$"
 
 for i from 1 to nbFiles
 select Strings list
@@ -98,7 +101,7 @@ select Strings list
 			dynamicAmpBurst = undefined
 			tiltBurst = undefined
 			
-			if label$ = "B"
+			if index_regex(label$, stops$)
 				# Burst
 				selectObject: "Sound 'soundID$'"
 				Extract part: burstBefore, burstAfter, "Kaiser1", 1, "no"

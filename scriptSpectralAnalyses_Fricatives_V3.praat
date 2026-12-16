@@ -40,6 +40,8 @@ comment: "What is the name of your results file?"
 	comment: "Dynamic amplitude - high (max should not exceed your microphone max frequency response)"
 		real: "Min frequency amplitude high (Hz)", "500"
 		real: "Max frequency amplitude high (Hz)", "15000"
+	comment: "Enter which fricatives you want to analyze (separated by | characters)"
+        sentence: "Fricatives", "f|s|ʃ"
 clicked = endPause: "OK", 1
 
 clearinfo
@@ -48,7 +50,7 @@ if parent_directory$ = ""
 	parent_directory$ = chooseDirectory$("Select your directory of sound files and TextGrids")
 endif
 
-createDirectory: "spectra"
+createDirectory: "'parent_directory$'/spectra"
 
 Create Strings as file list: "list", "'parent_directory$'/*.wav"
 nbFiles = Get number of strings
@@ -65,6 +67,8 @@ appendFileLine: "'results$'.xls", "fileName", tab$, "phoneme", tab$, "start", ta
 ... "cogWhole", tab$, "sdevWhole", tab$, "skewWhole", tab$, "kurtWhole", tab$, "levelMWholePa^2.s", tab$, "levelMWholedB", tab$, 
 ... "levelHWholePa^2.s", tab$, "levelHWholedB", tab$, "levelDWholedB", tab$, "peakAmpdBWhole", tab$, "peakFreqHzWhole", tab$, "ampLWhole", tab$, 
 ... "ampMWhole", tab$, "dynamicAmpWhole"
+
+fricatives$ = "^('fricatives$')$"
 
 for i from 1 to nbFiles
 select Strings list
@@ -149,7 +153,7 @@ select Strings list
 			levelDWholedB = undefined
 			tiltBurst = undefined
 			
-			if label$ = "s"
+			if index_regex(label$, fricatives$)
 				# Start
 				selectObject: "Sound 'soundID$'"
 				Extract part: start, startAfter, "Kaiser1", 1, "no"
