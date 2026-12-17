@@ -292,6 +292,12 @@ select Strings list
 				ampLWhole = Get minimum: min_frequency_amplitude_low, max_frequency_amplitude_low, "Parabolic"
 				ampMWhole = Get mean: min_frequency_amplitude_high, max_frequency_amplitude_high, "dB"
 				dynamicAmpWhole = ampMWhole - ampLWhole
+
+				select all
+				minus Strings list
+				minusObject: "Sound 'soundID$'"
+				minusObject: "TextGrid 'soundID$'"
+				Remove
 			
 			
 			endif

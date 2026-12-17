@@ -135,6 +135,12 @@ select Strings list
 				ampMBurst = Get mean: min_frequency_amplitude_high, max_frequency_amplitude_high, "dB"
 				dynamicAmpBurst = ampMBurst - ampLBurst
 
+				select all
+				minus Strings list
+				minusObject: "Sound 'soundID$'"
+				minusObject: "TextGrid 'soundID$'"
+				Remove
+
 			endif
 			appendFileLine: "'results$'.xls", fileName$, tab$, label$, tab$, start, tab$, startAfter, tab$, midBefore, tab$, 
 		... midAfter, tab$, endBefore, tab$, end, tab$, duration, tab$, durationMS, tab$, cogBurst, tab$, sdevBurst, tab$, 
